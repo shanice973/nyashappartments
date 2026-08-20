@@ -181,27 +181,19 @@ function setupFAQToggle() {
   });
 }
 
-// ---------- NAV ----------
 function setupNav() {
   const burger = document.getElementById("navBurger");
   const links = document.getElementById("navLinks");
   if (burger && links) {
     burger.addEventListener("click", () => {
-      const open = links.style.display === "flex";
-      links.style.display = open ? "none" : "flex";
-      links.style.flexDirection = "column";
-      links.style.position = "absolute";
-      links.style.top = "64px";
-      links.style.left = "0";
-      links.style.right = "0";
-      links.style.background = "var(--sand)";
-      links.style.padding = "1rem 1.5rem";
-      links.style.borderBottom = "1px solid var(--line)";
+      links.classList.toggle("open");
+      burger.classList.toggle("open");
     });
 
     links.querySelectorAll("a").forEach(a => {
       a.addEventListener("click", () => {
-        if (window.innerWidth <= 640) links.style.display = "none";
+        links.classList.remove("open");
+        burger.classList.remove("open");
       });
     });
   }
