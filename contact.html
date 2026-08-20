@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us — Nyash Houses</title>
+<meta name="description" content="Reach the Nyash Houses reservations team via phone, email, WhatsApp, or contact form for corporate bookings and long stays." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">NH</span>
+      <span class="brand-name">Nyash&nbsp;Houses</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="units.html">Units Catalog</a>
+      <a href="services.html">Services</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" class="active">Contact Desk</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="units.html" class="btn btn-primary nav-cta">Book a stay</a>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ PAGE HERO ============ -->
+<div class="page-hero">
+  <p class="eyebrow">Direct Desk Communication</p>
+  <h1>Get In Touch With Nyash Houses</h1>
+  <p>Questions about a property, customized corporate lodging rates, or group trip reservations? Reach out through any of our channels below.</p>
+</div>
+
+<!-- ============ CONTACT SECTION ============ -->
+<section class="contact" style="padding-top:0;">
+  <div class="contact-inner" style="display:grid; grid-template-columns: 1fr 1.1fr; gap:3rem; align-items:start;">
+    
+    <!-- LEFT: WE'RE HERE TO HELP -->
+    <div class="contact-info">
+      <p class="eyebrow">Direct Channels</p>
+      <h2>We're Here To Help</h2>
+      <p class="section-sub">Our guest support team is active 24/7 to assist with check-in access codes, date changes, and invoicing.</p>
+      
+      <div class="contact-cards-grid">
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-title">Phone / WhatsApp</div>
+          <div class="contact-card-value">+254 700 000 000</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-title">Email Desk</div>
+          <div class="contact-card-value">stay@nyashhouses.co.ke</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div class="contact-card-title">Main Office</div>
+          <div class="contact-card-value">Kilimani, Nairobi</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🔑</div>
+          <div class="contact-card-title">Guest Support</div>
+          <div class="contact-card-value">24/7 Keyless Entry</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.8rem;">
+        <p class="contact-card-title" style="margin-bottom:0.6rem;">Connect On Social Media</p>
+        <div class="social-row">
+          <a href="https://instagram.com/nyashhouses" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn">IG</a>
+          <a href="https://facebook.com/nyashhouses" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">FB</a>
+          <a href="https://x.com/nyashhouses" target="_blank" rel="noopener" aria-label="X (Twitter)" class="social-btn">X</a>
+          <a href="https://wa.me/254700000000" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-btn">WA</a>
+          <a href="https://tiktok.com/@nyashhouses" target="_blank" rel="noopener" aria-label="TikTok" class="social-btn">TT</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: SEND MESSAGE FORM -->
+    <div class="contact-form-card">
+      <h3 style="font-size:1.4rem; margin-bottom:0.2rem;">Send Us a Message</h3>
+      <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:0;">Fill out the form below and our team will get back to you within 30 minutes.</p>
+
+      <form class="contact-form" id="contactForm" style="border:none; padding:0; background:transparent;">
+        <label class="field">
+          Full Name
+          <input type="text" name="name" required placeholder="e.g. Amina Otieno" />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            Email Address
+            <input type="email" name="email" required placeholder="you@example.com" />
+          </label>
+          <label class="field">
+            Phone Number
+            <input type="tel" name="phone" placeholder="07XX XXX XXX" />
+          </label>
+        </div>
+
+        <label class="field">
+          Inquiry Subject
+          <select name="subject">
+            <option value="general">General Booking Inquiry</option>
+            <option value="corporate">Corporate / Long Stay Rates</option>
+            <option value="reschedule">Date Reschedule Request</option>
+            <option value="invoice">Invoice / Tax Inquiry</option>
+          </select>
+        </label>
+
+        <label class="field">
+          Message
+          <textarea name="message" rows="4" required placeholder="Tell us about your trip dates or question..."></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:0.6rem;">Send Message →</button>
+        <p class="form-note" id="contactNote" style="text-align:center;"></p>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-copy">@nyashplaces2026</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

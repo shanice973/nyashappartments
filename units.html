@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Units Catalog &amp; Booking — Nyash Houses</title>
+<meta name="description" content="Browse available serviced apartments and houses across Nairobi & Coastal Kenya. Check availability, pay with M-Pesa, get instant invoice." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">NH</span>
+      <span class="brand-name">Nyash&nbsp;Houses</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="units.html" class="active">Units Catalog</a>
+      <a href="services.html">Services</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact Desk</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-primary nav-cta" id="navBookBtn">Book a stay</button>
+    </div>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ CATALOG BANNER ============ -->
+<div class="catalog-banner">
+  <p class="eyebrow">Property Inventory Marketplace</p>
+  <h1>Book Your Serviced Residence</h1>
+  <p style="max-width:650px; margin:0.8rem auto 0; font-size:1.05rem;">Select your preferred location, view unit photos and amenities, check live date availability, and pay securely via M-Pesa STK Push.</p>
+  
+  <div class="filter-tabs">
+    <button class="filter-btn active" data-filter="all">All Locations</button>
+    <button class="filter-btn" data-filter="Kilimani">Kilimani</button>
+    <button class="filter-btn" data-filter="Westlands">Westlands</button>
+    <button class="filter-btn" data-filter="Karen">Karen</button>
+    <button class="filter-btn" data-filter="CBD">Nairobi CBD</button>
+    <button class="filter-btn" data-filter="Runda">Runda Villa</button>
+    <button class="filter-btn" data-filter="Diani">Diani Coast</button>
+  </div>
+</div>
+
+<!-- ============ UNITS GRID ============ -->
+<section class="units" style="padding-top:2.5rem;">
+  <div class="unit-grid" id="unitGrid">
+    <!-- Rendered dynamically by script.js -->
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-copy">@nyashplaces2026</p>
+  </div>
+</footer>
+
+<!-- ============ BOOKING MODAL & CHECKOUT ============ -->
+<div class="modal-overlay" id="bookingOverlay">
+  <div class="modal booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <button class="modal-close" id="closeBooking" aria-label="Close">✕</button>
+
+    <div class="step-pills">
+      <div class="step-pill active" id="pillStep1"></div>
+      <div class="step-pill" id="pillStep2"></div>
+      <div class="step-pill" id="pillStep3"></div>
+    </div>
+
+    <!-- STEP 1: details -->
+    <div class="modal-step" id="stepDetails">
+      <p class="eyebrow">Step 1 of 3 — Dates &amp; Details</p>
+      <h3 id="bookingTitle">Reserve Your Stay</h3>
+
+      <label class="field">
+        Select Property
+        <select id="fUnit"></select>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          Check-in date
+          <input type="date" id="fCheckin" />
+        </label>
+        <label class="field">
+          Number of nights
+          <input type="number" id="fNights" min="1" max="60" value="2" />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          Full Name
+          <input type="text" id="fName" placeholder="e.g. Amina Otieno" />
+        </label>
+        <label class="field">
+          Phone Number
+          <input type="tel" id="fPhone" placeholder="07XX XXX XXX" />
+        </label>
+      </div>
+
+      <div class="availability-badge" id="availBadge" hidden></div>
+      <div class="price-breakdown" id="priceBreakdown"></div>
+
+      <button class="btn btn-primary btn-full" id="toPayment" style="margin-top:1.2rem;">Continue to M-Pesa Payment →</button>
+    </div>
+
+    <!-- STEP 2: payment -->
+    <div class="modal-step" id="stepPayment" hidden>
+      <p class="eyebrow">Step 2 of 3 — Instant M-Pesa STK Push</p>
+      <h3>Pay via M-Pesa</h3>
+      <p class="section-sub">We'll send an automatic M-Pesa STK Push prompt to your phone. Enter your M-Pesa PIN on your phone to authorize payment.</p>
+
+      <div class="pay-summary" id="paySummary"></div>
+
+      <label class="field">
+        M-Pesa Mobile Number
+        <input type="tel" id="fMpesa" placeholder="07XX XXX XXX" />
+      </label>
+
+      <button class="btn btn-primary btn-full" id="sendPrompt" style="margin-top:1rem;">Send M-Pesa Prompt →</button>
+      <p class="form-note" style="text-align:center;">Simulates real-time Safaricom Daraja STK push push payment.</p>
+
+      <div class="stk-status" id="stkStatus" hidden>
+        <div class="stk-spinner"></div>
+        <p id="stkStatusText">Sending payment prompt to <span id="stkPhone"></span>… Enter PIN on phone.</p>
+      </div>
+    </div>
+
+    <!-- STEP 3: invoice -->
+    <div class="modal-step" id="stepInvoice" hidden>
+      <p class="eyebrow">Step 3 of 3 — Payment Verified</p>
+      <h3>Reservation Confirmed</h3>
+      <p class="section-sub">Here is your official company tax receipt &amp; booking invoice.</p>
+
+      <div class="invoice" id="invoice"></div>
+
+      <div class="field-row" style="margin-top:1.2rem;">
+        <button class="btn btn-ghost btn-full" id="printInvoice">Print / Save PDF</button>
+        <button class="btn btn-primary btn-full" id="newBooking">Book Another Stay</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ UNIT DETAIL MODAL ============ -->
+<div class="modal-overlay" id="unitDetailOverlay">
+  <div class="modal unit-detail-modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeUnitDetail" aria-label="Close">✕</button>
+    <div id="unitDetailBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
